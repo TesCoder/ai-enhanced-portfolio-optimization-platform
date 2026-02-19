@@ -38,6 +38,9 @@ Principle: **Portfolio decisions should be explainable—not magical.**
 - **System**: loads local daily prices → computes returns → estimates \( \mu \) and \( \Sigma \) → (optional) applies BL posterior mean → solves CVXPY optimization → returns metrics + explanation
 - **Output**: weights + expected return / volatility / Sharpe + a structured explanation payload + optional frontier/stress results
 
+## UI snapshot
+<img src="screenshot/ui-with-result.png" alt="Optimizer dashboard with results" width="960">
+
 ## Stack
 - Python 3.10+
 - FastAPI + Pydantic (API)
@@ -97,6 +100,19 @@ cp .env.example .env.local
 
 ```bash
 curl -sS "http://127.0.0.1:8000/health"
+```
+
+- Docker (API only):
+
+```bash
+# build
+docker build -t portfolio-api:dev .
+
+# run (maps host 8001 -> container 8000; mounts local data if needed)
+docker run --rm -p 8001:8000 portfolio-api:dev
+
+# health check
+curl -sS "http://127.0.0.1:8001/health"
 ```
 
 - Optimize (symbols must be available locally; see “Data & Config” below):

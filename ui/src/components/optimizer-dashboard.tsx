@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import {
   CartesianGrid,
+  Cell,
   LabelList,
   Pie,
   PieChart,
@@ -99,6 +100,17 @@ const SUPPORTED_SYMBOLS = [
   "HYG",
   "BIL",
 ] as const;
+
+const PIE_COLORS = [
+  "#7dd3fc", // sky
+  "#a5b4fc", // indigo
+  "#f9a8d4", // pink
+  "#fbbf24", // amber
+  "#34d399", // emerald
+  "#fca5a5", // red
+  "#c4b5fd", // purple
+  "#67e8f9", // cyan
+];
 
 function parseSymbols(text: string): string[] {
   const raw = text
@@ -296,6 +308,41 @@ export function OptimizerDashboard() {
       }))
       .sort((a, b) => a.volatility - b.volatility);
   }, [frontier]);
+
+  const renderAssetDot = React.useCallback((props: any) => {
+    const { cx, cy } = props;
+    if (cx == null || cy == null) return null;
+    return (
+      <g>
+        <circle
+          cx={cx}
+          cy={cy}
+          r={6}
+          fill="hsl(var(--foreground))"
+          fillOpacity={0.9}
+          stroke="hsl(var(--primary))"
+          strokeWidth={1.6}
+        />
+      </g>
+    );
+  }, []);
+
+  const renderPortfolioDot = React.useCallback((props: any) => {
+    const { cx, cy } = props;
+    if (cx == null || cy == null) return null;
+    return (
+      <g>
+        <circle
+          cx={cx}
+          cy={cy}
+          r={7}
+          fill="hsl(var(--primary))"
+          stroke="hsl(var(--foreground))"
+          strokeWidth={2}
+        />
+      </g>
+    );
+  }, []);
 
   async function onSubmit(values: FormValues) {
     optimizeMutation.reset();
@@ -905,12 +952,16 @@ export function OptimizerDashboard() {
                         innerRadius={55}
                         outerRadius={80}
                         paddingAngle={2}
-                      />
-                      <Tooltip
-                        formatter={(v: unknown) =>
-                          typeof v === "number" ? pct(v) : String(v)
-                        }
-                      />
+                      >
+                        {pieData.map((_, idx) => (
+                          <Cell key={idx} fill={PIE_COLORS[idx % PIE_COLORS.length]} />
+                        ))}
+                        <Tooltip
+                          formatter={(v: unknown) =>
+                            typeof v === "number" ? pct(v) : String(v)
+                          }
+                        />
+                      </Pie>
                     </PieChart>
                   </ResponsiveContainer>
                 ) : (
@@ -1036,9 +1087,9 @@ export function OptimizerDashboard() {
                     {assetPoints.length ? (
                       <Scatter
                         data={assetPoints}
-                        fill="hsl(var(--accent))"
+                        fill="hsl(var(--foreground))"
                         name="Funds"
-                        shape="circle"
+                        shape={renderAssetDot}
                       >
                         <LabelList dataKey="symbol" position="top" fontSize={10} />
                       </Scatter>
@@ -1058,8 +1109,9 @@ export function OptimizerDashboard() {
                             sharpe_ratio: optimize.sharpe_ratio,
                           },
                         ]}
-                        fill="hsl(var(--foreground))"
-                        name="Selected"
+                        fill="hsl(var(--primary))"
+                        name="Portfolio"
+                        shape={renderPortfolioDot}
                       />
                     ) : null}
                   </ScatterChart>
