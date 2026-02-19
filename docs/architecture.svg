@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860">
+  <defs>
+    <style>
+      .title { font: 700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0b1220; }
+      .subtitle { font: 400 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #334155; }
+      .label { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0b1220; }
+      .text { font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0b1220; }
+      .muted { fill: #475569; }
+      .box { fill: #ffffff; stroke: #0f172a; stroke-width: 2; rx: 14; }
+      .boxSoft { fill: #f8fafc; stroke: #0f172a; stroke-width: 2; rx: 14; }
+      .boxBlue { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; rx: 14; }
+      .boxGreen { fill: #ecfdf5; stroke: #047857; stroke-width: 2; rx: 14; }
+      .boxAmber { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; rx: 14; }
+      .arrow { stroke: #0f172a; stroke-width: 2.5; fill: none; marker-end: url(#arrowHead); }
+      .arrowSoft { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrowHeadSoft); }
+      .dash { stroke-dasharray: 6 6; }
+    </style>
+
+    <marker id="arrowHead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#0f172a" />
+    </marker>
+    <marker id="arrowHeadSoft" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#334155" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1400" height="860" fill="#ffffff" />
+
+  <!-- Header -->
+  <text x="60" y="70" class="title">AI-Enhanced Portfolio Optimization Platform - architecture</text>
+  <text x="60" y="98" class="subtitle">FastAPI + local Stooq daily ETFs + CVXPY Markowitz + Black-Litterman + regime + stress tests + efficient frontier</text>
+
+  <!-- Entry points -->
+  <rect x="60" y="130" width="1280" height="90" class="boxSoft" />
+  <text x="90" y="170" class="label">Entry points</text>
+  <text x="90" y="196" class="text muted">API: <tspan font-weight="600">POST /optimize</tspan> - <tspan font-weight="600">POST /efficient_frontier</tspan> - <tspan font-weight="600">GET /regime</tspan> - <tspan font-weight="600">POST /stress_test</tspan> - Health: <tspan font-weight="600">/health</tspan> - Docs: <tspan font-weight="600">/docs</tspan></text>
+
+  <!-- Clients -->
+  <rect x="60" y="250" width="380" height="200" class="boxBlue" />
+  <text x="90" y="285" class="label">API consumers</text>
+  <text x="90" y="314" class="text">- Swagger UI at <tspan font-weight="600">/docs</tspan>, curl, Python notebooks</text>
+  <text x="90" y="337" class="text">- Request: symbols, target, allow_short, risk_free_rate</text>
+  <text x="90" y="360" class="text">- Response: allocations + (return, vol, Sharpe)</text>
+  <text x="90" y="383" class="text muted">Next.js dashboard lives in <tspan font-weight="600">ui/</tspan> (calls the API)</text>
+
+  <!-- Portfolio engine -->
+  <rect x="470" y="250" width="340" height="200" class="boxGreen" />
+  <text x="500" y="285" class="label">Portfolio engine - models/optimize.py</text>
+  <text x="500" y="314" class="text">- Builds estimates <tspan font-weight="600">mu</tspan>, <tspan font-weight="600">Sigma</tspan> from market_data</text>
+  <text x="500" y="337" class="text">- Runs Markowitz optimization + frontier</text>
+  <text x="500" y="360" class="text">- Normalizes weights and shapes output</text>
+  <text x="500" y="383" class="text muted">Optional: Black-Litterman, regime tilt; builds a structured explanation</text>
+
+  <!-- FastAPI service -->
+  <rect x="850" y="230" width="490" height="260" class="box" />
+  <text x="880" y="265" class="label">FastAPI service - service/app.py</text>
+  <text x="880" y="292" class="text">- Endpoints: /health, /optimize, /efficient_frontier, /regime, /stress_test</text>
+  <text x="880" y="315" class="text">- /optimize returns: allocations, metrics, rationale, explanation</text>
+  <text x="880" y="338" class="text">- /frontier, /regime, /stress_test return structured payloads</text>
+  <text x="880" y="361" class="text">- Errors: HTTP 400 with a clean message</text>
+
+  <!-- Local market data -->
+  <rect x="60" y="500" width="430" height="250" class="boxSoft" />
+  <text x="90" y="535" class="label">Local market data - Stooq ASCII</text>
+  <text x="90" y="562" class="text">- Files: <tspan font-weight="600">data/data/daily/us/nyse/etfs/*.us.txt</tspan></text>
+  <text x="90" y="585" class="text">- Universe (12 ETFs): VTI, IWM, EFA, VWO, VNQ, GLD</text>
+  <text x="90" y="608" class="text">  AGG, GOVT, TIP, LQD, HYG, BIL</text>
+  <text x="90" y="631" class="text muted">Columns: DATE, OPEN/HIGH/LOW/CLOSE, VOL</text>
+
+  <!-- Market data + estimation -->
+  <rect x="520" y="500" width="420" height="250" class="boxGreen" />
+  <text x="550" y="535" class="label">Market data + estimation - market_data/</text>
+  <text x="550" y="562" class="text">- stooq.py parses files -&gt; close prices</text>
+  <text x="550" y="585" class="text">- Align dates across symbols (inner join)</text>
+  <text x="550" y="608" class="text">- returns -&gt; mu (mean/EMA) and Sigma (covariance)</text>
+  <text x="550" y="631" class="text">- Annualize: mu*252 and Sigma*252 (default)</text>
+
+  <!-- Markowitz optimizer -->
+  <rect x="970" y="520" width="370" height="190" class="boxAmber" />
+  <text x="1000" y="555" class="label">Markowitz optimizer - models/markowitz.py</text>
+  <text x="1000" y="582" class="text">- CVXPY QPs (OSQP; SCS fallback)</text>
+  <text x="1000" y="605" class="text">- Constraints: sum(w)=1, long-only/shorts, max_weight</text>
+  <text x="1000" y="628" class="text">- /optimize: max Sharpe scan or min variance</text>
+  <text x="1000" y="651" class="text">- /efficient_frontier: sweep target returns</text>
+
+  <!-- Planned extensions -->
+  <rect x="970" y="730" width="370" height="100" class="boxSoft dash" />
+  <text x="1000" y="763" class="label">Planned extensions (dashed)</text>
+  <text x="1000" y="786" class="text muted">Regime-aware Sigma (optional) | CVaR optimization (planned)</text>
+  <text x="1000" y="809" class="text muted">UI polish | caching (Redis) | backtesting</text>
+
+  <!-- Arrows -->
+  <path d="M 440 350 L 850 350" class="arrow" />
+  <text x="520" y="338" class="subtitle">HTTP requests</text>
+
+  <path d="M 850 392 L 810 392" class="arrowSoft dash" />
+  <text x="585" y="415" class="subtitle">calls optimize_portfolio() / efficient_frontier()</text>
+
+  <path d="M 490 625 L 520 625" class="arrow" />
+  <text x="500" y="610" class="subtitle">read files</text>
+
+  <path d="M 640 450 L 730 500" class="arrowSoft" />
+  <text x="625" y="485" class="subtitle">estimate mu, Sigma</text>
+
+  <path d="M 810 360 L 950 360 L 950 570 L 970 570" class="arrowSoft" />
+  <text x="860" y="350" class="subtitle">CVXPY solve</text>
+
+  <!-- Footer note -->
+  <text x="60" y="828" class="subtitle">Notes: Estimates use historical daily returns from local Stooq files (intersection of dates across symbols), annualized by 252 trading days. Planned components are shown as dashed.</text>
+</svg>
+

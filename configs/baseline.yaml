@@ -1,0 +1,34 @@
+# Sample baseline config for optimization runs
+data:
+  source: sample_csv
+  returns_column: returns
+  date_column: date
+  symbols: ["AAPL", "MSFT", "GOOG", "AMZN"]
+
+optimization:
+  target: max_sharpe
+  risk_free_rate: 0.02
+  allow_short: false
+  turnover_limit: 0.2
+
+black_litterman:
+  enabled: true
+  tau: 0.05
+  views:
+    - symbol: "AAPL"
+      excess_return: 0.01
+      confidence: 0.6
+
+regime:
+  enabled: true
+  model: simple_threshold
+  bull_threshold: 0.02
+  bear_threshold: -0.02
+
+stress_tests:
+  cvar_alpha: 0.95
+  scenarios:
+    - name: inflation_spike
+      shock_bps: 150
+    - name: growth_slowdown
+      shock_bps: -75
