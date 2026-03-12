@@ -1,6 +1,6 @@
 # Docs
 
-These pages are short “learn more” references intended to be linked from the UI as contextual help and educational resources.
+Quick references for the mathematical and research background powering this platform.
 
 ## Topics
 - [Markowitz mean-variance optimization (MVO)](about-markowitz-mean-variance-optimizer.md)
